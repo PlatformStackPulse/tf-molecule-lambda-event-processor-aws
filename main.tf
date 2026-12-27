@@ -5,7 +5,7 @@
 # -----------------------------------------------------
 
 module "log_group" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-cloudwatch-log-group-aws.git?ref=d05ce1626c5f7079ed66a5888fb58e2556d4e9aa"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-cloudwatch-log-group-aws.git?ref=v1.1.0"
 
   context           = module.this.context
   log_group_name    = "/aws/lambda/${module.this.id}"
@@ -13,7 +13,7 @@ module "log_group" {
 }
 
 module "function" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-function-aws.git?ref=89ef0df3aea9e41890875f501004ff428b102bba"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-function-aws.git?ref=v1.1.0"
 
   context               = module.this.context
   description           = var.description
@@ -32,7 +32,7 @@ module "function" {
 }
 
 module "alias" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-alias-aws.git?ref=3a1c7225811f8e6039ab67498107b4aa9f18e753"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-alias-aws.git?ref=v1.1.0"
 
   context          = module.this.context
   alias_name       = var.alias_name
@@ -44,7 +44,7 @@ module "alias" {
 }
 
 module "event_source_mapping" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-event-source-mapping-aws.git?ref=78fe25ace417aa63ebd2d19051433004bdc5ebf3"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-event-source-mapping-aws.git?ref=v1.2.0"
 
   context           = module.this.context
   event_source_arn  = var.event_source_arn
@@ -57,7 +57,7 @@ module "event_source_mapping" {
 }
 
 module "function_url" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-function-url-aws.git?ref=90a1ed08a95d8fe736ef2873437087626ef451c4"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-function-url-aws.git?ref=v1.1.0"
 
   context            = module.this.context
   function_name      = module.function.function_name
